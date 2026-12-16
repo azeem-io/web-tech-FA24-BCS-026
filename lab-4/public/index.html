@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game catalogue | Lab 4</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <p class="brand">Game Store <span>/ Lab 4</span></p>
+      <a href="/api/products">View JSON response ↗</a>
+    </div>
+  </header>
+  <main class="container">
+    <p class="eyebrow">Your first API endpoint</p>
+    <h1>Game catalogue</h1>
+    <p class="intro">Five PC games, loaded from our server.</p>
+    <p id="status" role="status">Loading games…</p>
+    <button id="retry" type="button" hidden>Try again</button>
+    <ul id="products" class="products" aria-label="Games"></ul>
+    <noscript><p>Please enable JavaScript to load the games.</p></noscript>
+  </main>
+  <footer class="container">
+    <p>Azeem Sarwar · FA24-BCS-026 · Web Technologies</p>
+    <p>Coursework demo · Prices in USD</p>
+  </footer>
+</body>
+</html>

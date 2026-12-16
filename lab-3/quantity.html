@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantity stepper | Lab 3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="quantity.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="site-name">Game Store <span>/ Lab 3</span></p>
+    <nav aria-label="Lab exercises">
+      <a href="quantity.html" aria-current="page">Quantity stepper</a>
+      <a href="search.html">Live product search</a>
+      <a href="email.html">Live email validation</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">Exercise 01 / DOM and event handling</p>
+    <h1>Quantity stepper</h1>
+    <p class="intro">Choose how many copies you want.</p>
+    <section class="exercise" aria-label="Quantity stepper demo">
+      <p class="product-name">Stardew Valley</p>
+      <p id="quantity-label">Quantity</p>
+      <div class="stepper" role="group" aria-labelledby="quantity-label">
+        <button id="decrease" type="button" aria-label="Decrease quantity" disabled>−</button>
+        <output id="quantity" aria-live="polite">1</output>
+        <button id="increase" type="button" aria-label="Increase quantity">+</button>
+      </div>
+      <p class="hint">Minimum quantity: 1</p>
+    </section>
+  </main>
+  <footer>Azeem Sarwar · FA24-BCS-026 · Web Technologies</footer>
+</body>
+</html>

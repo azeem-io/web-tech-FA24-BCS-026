@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live product search | Lab 3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="site-name">Game Store <span>/ Lab 3</span></p>
+    <nav aria-label="Lab exercises">
+      <a href="quantity.html">Quantity stepper</a>
+      <a href="search.html" aria-current="page">Live product search</a>
+      <a href="email.html">Live email validation</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">Exercise 02 / DOM and event handling</p>
+    <h1>Live product search</h1>
+    <p class="intro">Find a game in our list of 10 products.</p>
+    <section class="exercise" aria-label="Live product search demo">
+      <label for="search">Search games</label>
+      <input id="search" type="search" placeholder="Try The Witcher" autocomplete="off">
+      <p id="result-count" class="hint" role="status"></p>
+      <ul id="products" class="products"></ul>
+      <p id="empty-message" hidden>No games match your search.</p>
+    </section>
+  </main>
+  <footer>Azeem Sarwar · FA24-BCS-026 · Web Technologies</footer>
+</body>
+</html>

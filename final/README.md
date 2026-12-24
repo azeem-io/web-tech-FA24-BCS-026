@@ -2,7 +2,7 @@
 - Name: Azeem Sarwar
 - Registration: FA24-BCS-026
 - N = 26; P = (26 % 5) + 8 = 9; S = (26 % 4) + 4 = 6; L = (26 % 6) + 2 = 4.
-- AI tool: ChatGPT.
+- AI tools: ChatGPT and GitHub Copilot.
 
 ## Setup
 Use Node.js 20+.
@@ -87,6 +87,7 @@ Understand app.js middleware order, routes/shop.js (Product.find, filter/sort/sk
 
 ## Full file change list compared with baseline
 - Added: `.env.example`
+- Added: `.gitignore`
 - Modified: `README.md`
 - Added: `app.js`
 - Added: `data/products.json`

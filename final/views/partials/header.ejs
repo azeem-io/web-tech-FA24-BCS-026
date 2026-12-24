@@ -18,7 +18,15 @@
           <a href="/#about">ABOUT</a>
           <a href="#contact">SUPPORT</a>
         </div>
-        <span class="cart">Cart (0)</span>
+        <div class="account-nav">
+          <a href="/admin/products">Admin</a>
+          <% if (isAdmin && onAdminPage) { %>
+            <form method="post" action="/admin/logout">
+              <button class="logout-button" type="submit">Logout</button>
+            </form>
+          <% } %>
+          <span class="cart">Cart (0)</span>
+        </div>
       </div>
     </nav>
     <div class="menu">
@@ -29,3 +37,11 @@
       </div>
     </div>
   </header>
+  <div class="container">
+    <% flashErrors.forEach(message => { %>
+      <p class="flash flash-error" role="alert"><%= message %></p>
+    <% }); %>
+    <% flashMessages.forEach(message => { %>
+      <p class="flash flash-success" role="status"><%= message %></p>
+    <% }); %>
+  </div>

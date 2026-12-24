@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title: 'Admin products' }) %>
+<main class="container product-page admin-page">
+  <div class="admin-heading">
+    <h1>Admin products</h1>
+    <a class="btn shop-btn" href="/admin/products/new">Add new product</a>
+  </div>
+  <section class="panel table-responsive">
+    <% if (products.length === 0) { %>
+      <p>No products available</p>
+    <% } else { %>
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(product => { %>
+            <tr>
+              <td class="admin-game">
+                <% if (product.image) { %>
+                  <img src="<%= product.image %>" alt="">
+                <% } %>
+                <a href="/products/<%= product.id %>"><%= product.name %></a>
+              </td>
+              <td><%= product.category %></td>
+              <td>$<%= product.price.toFixed(2) %></td>
+              <td><%= product.stock %></td>
+              <td>
+                <div class="admin-actions">
+                  <a class="btn purple-btn" href="/admin/products/<%= product.id %>/edit">Edit</a>
+                  <form method="post" action="/admin/products/<%= product.id %>/delete">
+                    <button class="btn delete-btn" type="submit">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </section>
+</main>
+<%- include('../partials/footer') %>

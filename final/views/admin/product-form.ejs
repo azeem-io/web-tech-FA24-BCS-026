@@ -1,0 +1,56 @@
+<%- include('../partials/header', { title: id ? 'Edit product' : 'Add product' }) %>
+<main class="container product-page admin-page">
+  <p class="back"><a href="/admin/products">Admin products</a> / <%= id ? 'Edit' : 'New' %></p>
+  <h1><%= id ? 'Edit product' : 'Add product' %></h1>
+  <form class="panel admin-form" method="post" action="<%= id ? '/admin/products/' + id : '/admin/products' %>" novalidate>
+    <% if (errors.length > 0) { %>
+      <div class="flash flash-error" role="alert">
+        <strong>Please correct the following errors:</strong>
+        <ul>
+          <% errors.forEach(message => { %>
+            <li><%= message %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+    <div class="form-field">
+      <label for="name">Game name</label>
+      <input id="name" name="name" value="<%= values.name %>" required>
+    </div>
+    <div class="row g-3">
+      <div class="form-field col-md-6">
+        <label for="price">Price (USD)</label>
+        <input id="price" name="price" inputmode="decimal" value="<%= values.price %>" required>
+      </div>
+      <div class="form-field col-md-6">
+        <label for="stock">Stock</label>
+        <input id="stock" name="stock" inputmode="numeric" value="<%= values.stock %>">
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Choose a category</option>
+        <% if (values.category && !categories.includes(values.category)) { %>
+          <option value="<%= values.category %>" selected><%= values.category %></option>
+        <% } %>
+        <% categories.forEach(category => { %>
+          <option value="<%= category %>" <%= values.category === category ? 'selected' : '' %>><%= category %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="image">Image path</label>
+      <input id="image" name="image" value="<%= values.image || '' %>" placeholder="/images/cyberpunk.webp">
+    </div>
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4"><%= values.description || '' %></textarea>
+    </div>
+    <div class="admin-actions">
+      <button class="btn shop-btn" type="submit"><%= id ? 'Save changes' : 'Create product' %></button>
+      <a href="/admin/products" class="btn purple-btn">Cancel</a>
+    </div>
+  </form>
+</main>
+<%- include('../partials/footer') %>

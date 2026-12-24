@@ -328,3 +328,33 @@ footer p {
 }
 .error-page { min-height: 260px; }
 .error-page .shop-btn { margin-top: 12px; }
+
+/* Final: search, stock and page navigation. */
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.filter-field { flex: 1 1 175px; }
+.filter-field label { display: block; margin-bottom: 6px; }
+.filter-field input, .filter-field select {
+  width: 100%;
+  padding: 9px;
+  background: #222;
+  color: #eee;
+  border: 1px solid #777;
+  border-radius: 4px;
+}
+.filter-reset { padding: 8px 0; text-decoration: underline; }
+.result-count { color: #bbb; }
+.stock-label { font-size: 14px; font-weight: bold; margin-bottom: 12px; }
+.stock-out { color: #ffb4b4; }
+.stock-low { color: #ffcf80; }
+.stock-in { color: #a4d52b; }
+.pages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; justify-content: center; }
+.pages a, .pages span { padding: 8px 14px; border: 1px solid #555; border-radius: 3px; }
+.pages .page-current { background: #a4d52b; color: #151515; border-color: #a4d52b; font-weight: bold; }
+.pages .page-disabled { opacity: .45; }

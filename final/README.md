@@ -16,7 +16,7 @@ npm start
 Open http://localhost:3000. Start your local MongoDB server first. Configure MONGO_URI and optional PORT in .env (see .env.example). The app connects before starting. The seed resets the products collection and inserts exactly 9 games. The browser routes query MongoDB, so database edits are visible after refreshing.
 
 ## Routes
-- GET / — home page.
+- GET / — home page; q, category, sort (newest/price_asc/price_desc), page query parameters.
 - GET /products/:id — product page.
 
 The original Assignment 4 header, footer, product layout, CSS and images have been reused. Client-rendering code and the old PostgreSQL backend are not needed for the final.
@@ -32,3 +32,6 @@ The original Assignment 4 header, footer, product layout, CSS and images have be
 
 ## Changed files (Task 3)
 - routes/shop.js, app.js, views/index.ejs, views/product.ejs, views/error.ejs, public/styles.css, README.md.
+
+## Changed files (Task 4)
+- routes/shop.js, views/index.ejs, public/styles.css, README.md.

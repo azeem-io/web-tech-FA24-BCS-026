@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const shopRoutes = require('./routes/shop');
+const connectDB = require('./db');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -12,4 +13,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', shopRoutes);
 
-app.listen(PORT, () => console.log('Game Store running at http://localhost:' + PORT));
+async function start() {
+  try {
+    await connectDB();
+    app.listen(PORT, () => console.log('Game Store running at http://localhost:' + PORT));
+  } catch (error) {
+    console.error('Could not connect to MongoDB. Check MONGO_URI and make sure the server is running.');
+    process.exit(1);
+  }
+}
+
+start();

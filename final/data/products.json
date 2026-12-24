@@ -70,5 +70,14 @@
     "description": "Explore a vast fantasy world as Geralt of Rivia, tracking monsters and searching for Ciri in a story-driven RPG.",
     "category": "RPG",
     "stock": 8
+  },
+  {
+    "id": "witcher3-complete",
+    "name": "The Witcher 3: Wild Hunt — Complete Edition",
+    "image": "/images/witcher3.webp",
+    "category": "RPG",
+    "price": 34.99,
+    "description": "The complete role-playing adventure with the Hearts of Stone and Blood and Wine expansions.",
+    "stock": 6
   }
 ]

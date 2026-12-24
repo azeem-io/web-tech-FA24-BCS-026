@@ -8,10 +8,12 @@
 Use Node.js 20+.
 
 ```sh
+cp .env.example .env
 npm install
+npm run seed
 npm start
 ```
-Open http://localhost:3000. Optional PORT in .env (see .env.example). Temporary data comes from the existing catalogue until Task 3. Database and seed implementation follow in Task 2.
+Open http://localhost:3000. Start your local MongoDB server first. Configure MONGO_URI and optional PORT in .env (see .env.example). The app connects before starting. The seed resets the products collection and inserts exactly 9 games. The browser routes still use temporary catalogue data until Task 3.
 
 ## Routes
 - GET / — home page.
@@ -24,3 +26,6 @@ The original Assignment 4 header, footer, product layout, CSS and images have be
 - views/index.ejs, views/product.ejs, views/partials/header.ejs, views/partials/footer.ejs
 - Removed old server/ and client JavaScript/HTML pages; kept public/styles.css and public/images/.
 - README.md
+
+## Changed files (Task 2)
+- db.js, models/Product.js, seed.js, data/products.json, app.js, README.md.

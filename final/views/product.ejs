@@ -1,0 +1,28 @@
+<%- include('partials/header', { title: product.name }) %>
+<main class="container product-page">
+  <p class="back"><a href="/#games">Games</a> / <%= product.name %></p>
+  <h1><%= product.name %></h1>
+  <div class="row g-4">
+    <div class="col-md-8">
+      <img class="product-photo" src="<%= product.image %>" alt="<%= product.name %>">
+      <section class="description">
+        <h2>Description</h2>
+        <p><%= product.description %></p>
+      </section>
+    </div>
+    <div class="col-md-4">
+      <section class="buy-box">
+        <h2>Buy the game</h2>
+        <p class="price">$<%= product.price.toFixed(2) %></p>
+        <p>Digital download for PC</p>
+        <a class="btn shop-btn" href="/#games">Browse games</a>
+      </section>
+      <section class="details">
+        <h2>Game details</h2>
+        <p><strong>Category:</strong> <%= product.category %></p>
+        <p><strong>Platform:</strong> Windows</p>
+      </section>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,54 @@
+<%- include('partials/header', { title: 'Games' }) %>
+<main>
+  <section class="sale" id="deals">
+    <div class="container sale-text">
+      <h1>Discover your next favourite game</h1>
+      <a class="btn purple-btn" href="#games">Browse deals</a>
+    </div>
+  </section>
+  <div class="container">
+    <% if (featured) { %>
+      <section class="featured" id="featured">
+        <div class="row">
+          <div class="col-md-8">
+            <a href="/products/<%= featured.id %>">
+              <img src="<%= featured.image %>" alt="<%= featured.name %>">
+            </a>
+          </div>
+          <div class="col-md-4 feature-info">
+            <p class="small-title">FEATURED GAME</p>
+            <h2><%= featured.name %></h2>
+            <p><%= featured.description %></p>
+            <p class="price">$<%= featured.price.toFixed(2) %></p>
+            <a class="btn shop-btn" href="/products/<%= featured.id %>">View game</a>
+          </div>
+        </div>
+      </section>
+    <% } %>
+    <section id="games">
+      <h2 class="section-title">Popular games</h2>
+      <div class="row g-4">
+        <% products.forEach(product => { %>
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="game">
+              <a href="/products/<%= product.id %>">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+              </a>
+              <div class="game-info">
+                <h3><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+                <p class="genre"><%= product.category %> | PC</p>
+                <p class="price">$<%= product.price.toFixed(2) %></p>
+                <a class="btn shop-btn" href="/products/<%= product.id %>">View game</a>
+              </div>
+            </article>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+    <section class="about" id="about">
+      <h2>About Game Store</h2>
+      <p>A store for PC games, from older classics to newer adventures. Browse our collection and find something to play.</p>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

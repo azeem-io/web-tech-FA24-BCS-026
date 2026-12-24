@@ -2,8 +2,9 @@ const form = document.querySelector('#account-form');
 const button = document.querySelector('#account-submit');
 const message = document.querySelector('#account-message');
 const requestedNext = new URLSearchParams(location.search).get('next');
-const nextPage = ['checkout.html', 'cart.html', 'index.html'].includes(requestedNext)
-  ? requestedNext : 'index.html';
+const legacyPages = { 'checkout.html': '/checkout', 'cart.html': '/cart', 'index.html': '/' };
+const normalizedNext = Object.hasOwn(legacyPages, requestedNext) ? legacyPages[requestedNext] : requestedNext;
+const nextPage = ['/checkout', '/cart', '/'].includes(normalizedNext) ? normalizedNext : '/';
 const otherLink = document.querySelector('.account-switch a');
 otherLink.href += `?next=${encodeURIComponent(nextPage)}`;
 

@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+    <main class="container product-page">
+      <p class="back"><a href="/#games">Games</a> / Game details</p>
+      <p id="load-message" role="status" hidden></p>
+      <div id="product-detail">
+        <h1><%= product.name %></h1>
+        <div class="row g-4">
+          <div class="col-md-8">
+            <img class="product-photo" src="<%= imagePath(product.image) %>" alt="<%= product.name %>">
+            <section class="description">
+              <h2>Description</h2><p><%= product.description %></p>
+            </section>
+          </div>
+          <div class="col-md-4">
+            <form id="buy-form" class="buy-box" data-product-id="<%= product.id %>">
+              <h2>Buy the game</h2>
+              <p class="price">$<%= product.price.toFixed(2) %></p>
+              <p>Digital download for PC</p>
+              <label for="quantity">Quantity (1–99)</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" required>
+              <button type="submit" class="btn shop-btn">Add to Cart</button>
+            </form>
+            <section class="details">
+              <h2>Game details</h2>
+              <p><strong>Genre:</strong> <%= product.genre %></p>
+              <p><strong>Platform:</strong> PC</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+<%- include('partials/footer') %>

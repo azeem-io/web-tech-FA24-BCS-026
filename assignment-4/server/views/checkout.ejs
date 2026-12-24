@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+    <main class="container checkout-page">
+      <p class="back"><a href="/cart">Cart</a> / Checkout</p>
+      <h1>Checkout</h1>
+      <p class="muted">Orders are saved to your account for this coursework store. No payment is collected.</p>
+      <p id="load-message" role="status">Loading your order summary…</p>
+      <div id="checkout-content" class="row g-4" hidden>
+        <div class="col-lg-8">
+          <form id="checkout-form" class="panel" novalidate>
+            <h2>Contact and billing details</h2>
+            <div class="form-field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p id="name-error" class="field-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+              <p id="email-error" class="field-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0300-1234567" required aria-describedby="phone-help phone-error">
+              <p id="phone-help" class="muted">Use 03XX-XXXXXXX, 03XXXXXXXXX, or +923XXXXXXXXX.</p>
+              <p id="phone-error" class="field-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="address">Billing address</label>
+              <textarea id="address" name="address" autocomplete="street-address" rows="3" required aria-describedby="address-error"></textarea>
+              <p id="address-error" class="field-error" hidden></p>
+            </div>
+            <button class="btn shop-btn" type="submit">Place order</button>
+          </form>
+        </div>
+        <aside class="col-lg-4" aria-label="Order summary">
+          <div class="panel"><h2>Order summary</h2><div id="order-summary"></div></div>
+        </aside>
+      </div>
+      <section id="confirmation" class="panel" tabindex="-1" hidden>
+        <h2>Order placed</h2>
+        <p id="confirmation-message"></p>
+        <p>Your order has been saved. No payment was collected, and your cart has been cleared.</p>
+        <a class="btn shop-btn" href="/#games">Continue shopping</a>
+      </section>
+    </main>
+<%- include('partials/footer') %>

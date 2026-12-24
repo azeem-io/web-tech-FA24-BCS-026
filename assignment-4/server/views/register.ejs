@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+    <main class="container account-page">
+      <h1>Create an account</h1>
+      <p id="load-message" role="status">Connecting to the store…</p>
+      <form id="account-form" class="panel" data-mode="register">
+            <div class="form-field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="form-field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-help">
+              <p class="muted" id="password-help">At least 8 characters; up to 72 UTF-8 bytes.</p>
+            </div>
+            <p id="account-message" role="alert"></p>
+            <button id="account-submit" class="btn shop-btn" type="submit" disabled>Create an account</button>
+            <p class="account-switch"><a href="/login">Log in instead</a></p>
+      </form>
+    </main>
+<%- include('partials/footer') %>

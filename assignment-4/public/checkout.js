@@ -58,7 +58,7 @@ form.addEventListener('submit', async event => {
     if (error.status === 401) {
       Store.announce('Your session expired. Log in again to place your order; your cart is saved.');
       const link = document.createElement('a');
-      link.href = 'login.html?next=checkout.html';
+      link.href = '/login?next=/checkout';
       link.textContent = ' Log in';
       document.querySelector('#store-message').append(link);
     } else {
@@ -73,11 +73,11 @@ form.addEventListener('submit', async event => {
 Promise.all([Store.load(), Account.ready]).then(([, user]) => {
   const message = document.querySelector('#load-message');
   if (Store.items().length === 0) {
-    message.innerHTML = 'Your cart is empty. <a href="index.html#games">Browse games</a> before checking out.';
+    message.innerHTML = 'Your cart is empty. <a href="/#games">Browse games</a> before checking out.';
     return;
   }
   if (!user) {
-    message.innerHTML = 'Please <a href="login.html?next=checkout.html">log in</a> or <a href="register.html?next=checkout.html">create an account</a> to place your order. Your cart is saved.';
+    message.innerHTML = 'Please <a href="/login?next=/checkout">log in</a> or <a href="/register?next=/checkout">create an account</a> to place your order. Your cart is saved.';
     return;
   }
   form.elements.name.value = user.name;

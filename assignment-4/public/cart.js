@@ -5,16 +5,16 @@ function renderCart() {
   if (items.length === 0) {
     content.innerHTML = `<div class="panel"><h2>Your cart is empty</h2>
       <p>Add a game to get started.</p>
-      <a class="btn shop-btn" href="index.html#games">Browse games</a></div>`;
+      <a class="btn shop-btn" href="/#games">Browse games</a></div>`;
     return;
   }
 
   content.innerHTML = `<div class="row g-4">
     <div class="col-lg-8"><ul class="cart-list">${items.map(item => `
       <li class="cart-item">
-        <img src="${Store.escape(item.image)}" alt="">
+        <img src="/${Store.escape(item.image.replace(/^\/+/, ''))}" alt="">
         <div class="cart-item-info">
-          <h2><a href="product.html?id=${encodeURIComponent(item.id)}">${Store.escape(item.name)}</a></h2>
+          <h2><a href="/products/${encodeURIComponent(item.id)}">${Store.escape(item.name)}</a></h2>
           <p>${Store.money(item.unitCents)} each</p>
           <label for="qty-${Store.escape(item.id)}">Quantity (1–99)</label>
           <input id="qty-${Store.escape(item.id)}" data-quantity="${Store.escape(item.id)}"
@@ -28,8 +28,8 @@ function renderCart() {
     <aside class="col-lg-4" aria-label="Cart summary"><div class="panel">
       <h2>Cart total</h2><p class="price" id="cart-total" aria-live="polite">${Store.money(Store.total())}</p>
       <p>${items.reduce((count, item) => count + item.quantity, 0)} items · USD</p>
-      <a class="btn shop-btn" href="checkout.html">Continue to checkout</a>
-      <a class="continue-link" href="index.html#games">Continue shopping</a>
+      <a class="btn shop-btn" href="/checkout">Continue to checkout</a>
+      <a class="continue-link" href="/#games">Continue shopping</a>
     </div></aside>
   </div>`;
 }

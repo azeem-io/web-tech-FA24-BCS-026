@@ -29,7 +29,7 @@ const Account = (() => {
       button.disabled = true;
       try {
         await request('/api/auth/logout', { method: 'POST', body: '{}' });
-        location.href = 'index.html';
+        location.href = '/';
       } catch {
         Store.announce('Could not log out. Please try again.');
         button.disabled = false;

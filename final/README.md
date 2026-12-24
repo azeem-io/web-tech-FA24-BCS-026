@@ -4,7 +4,7 @@
 - N = 26; P = (26 % 5) + 8 = 9; S = (26 % 4) + 4 = 6; L = (26 % 6) + 2 = 4.
 - AI tool: ChatGPT.
 
-## Task 1 — Express and EJS
+## Setup
 Use Node.js 20+.
 
 ```sh
@@ -13,7 +13,7 @@ npm install
 npm run seed
 npm start
 ```
-Open http://localhost:3000. Start your local MongoDB server first. Configure MONGO_URI and optional PORT in .env (see .env.example). The app connects before starting. The seed resets the products collection and inserts exactly 9 games. The browser routes still use temporary catalogue data until Task 3.
+Open http://localhost:3000. Start your local MongoDB server first. Configure MONGO_URI and optional PORT in .env (see .env.example). The app connects before starting. The seed resets the products collection and inserts exactly 9 games. The browser routes query MongoDB, so database edits are visible after refreshing.
 
 ## Routes
 - GET / — home page.
@@ -29,3 +29,6 @@ The original Assignment 4 header, footer, product layout, CSS and images have be
 
 ## Changed files (Task 2)
 - db.js, models/Product.js, seed.js, data/products.json, app.js, README.md.
+
+## Changed files (Task 3)
+- routes/shop.js, app.js, views/index.ejs, views/product.ejs, views/error.ejs, public/styles.css, README.md.

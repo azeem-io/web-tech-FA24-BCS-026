@@ -317,3 +317,14 @@ footer p {
 @media (max-width: 767px) {
   .account-nav { order: 4; width: 100%; justify-content: flex-end; margin-top: 16px; }
 }
+
+/* Final: empty product images and error pages. */
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  background: #191919;
+  color: #bbb;
+}
+.error-page { min-height: 260px; }
+.error-page .shop-btn { margin-top: 12px; }

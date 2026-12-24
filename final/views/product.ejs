@@ -4,7 +4,11 @@
   <h1><%= product.name %></h1>
   <div class="row g-4">
     <div class="col-md-8">
-      <img class="product-photo" src="<%= product.image %>" alt="<%= product.name %>">
+      <% if (product.image) { %>
+        <img class="product-photo" src="<%= product.image %>" alt="<%= product.name %>">
+      <% } else { %>
+        <div class="image-placeholder">No image</div>
+      <% } %>
       <section class="description">
         <h2>Description</h2>
         <p><%= product.description %></p>
@@ -15,6 +19,7 @@
         <h2>Buy the game</h2>
         <p class="price">$<%= product.price.toFixed(2) %></p>
         <p>Digital download for PC</p>
+        <p><strong>Stock:</strong> <%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
         <a class="btn shop-btn" href="/#games">Browse games</a>
       </section>
       <section class="details">

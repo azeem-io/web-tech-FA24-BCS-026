@@ -12,7 +12,11 @@
         <div class="row">
           <div class="col-md-8">
             <a href="/products/<%= featured.id %>">
-              <img src="<%= featured.image %>" alt="<%= featured.name %>">
+              <% if (featured.image) { %>
+                <img src="<%= featured.image %>" alt="<%= featured.name %>">
+              <% } else { %>
+                <div class="image-placeholder">No image</div>
+              <% } %>
             </a>
           </div>
           <div class="col-md-4 feature-info">
@@ -27,12 +31,19 @@
     <% } %>
     <section id="games">
       <h2 class="section-title">Popular games</h2>
+      <% if (products.length === 0) { %>
+        <p>No products available</p>
+      <% } %>
       <div class="row g-4">
         <% products.forEach(product => { %>
           <div class="col-12 col-md-6 col-lg-3">
             <article class="game">
               <a href="/products/<%= product.id %>">
-                <img src="<%= product.image %>" alt="<%= product.name %>">
+                <% if (product.image) { %>
+                  <img src="<%= product.image %>" alt="<%= product.name %>">
+                <% } else { %>
+                  <div class="image-placeholder">No image</div>
+                <% } %>
               </a>
               <div class="game-info">
                 <h3><a href="/products/<%= product.id %>"><%= product.name %></a></h3>

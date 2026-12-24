@@ -13,6 +13,24 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', shopRoutes);
 
+// Catch unknown URLs after all routes.
+app.use((req, res) => {
+  res.status(404).render('error', {
+    title: 'Page not found',
+    message: 'The requested page could not be found.'
+  });
+});
+
+// Express recognizes an error handler by its four parameters.
+app.use((error, req, res, next) => {
+  console.error(error);
+  if (res.headersSent) return next(error);
+  res.status(500).render('error', {
+    title: 'Something went wrong',
+    message: 'Please try again later.'
+  });
+});
+
 async function start() {
   try {
     await connectDB();

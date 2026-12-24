@@ -1,0 +1,115 @@
+<%- include('partials/header', { title: 'Games' }) %>
+<main>
+  <section class="sale" id="deals">
+    <div class="container sale-text">
+      <h1>Discover your next favourite game</h1>
+      <a class="btn purple-btn" href="#games">Browse deals</a>
+    </div>
+  </section>
+  <div class="container">
+    <% if (featured) { %>
+      <section class="featured" id="featured">
+        <div class="row">
+          <div class="col-md-8">
+            <a href="/products/<%= featured.id %>">
+              <% if (featured.image) { %>
+                <img src="<%= featured.image %>" alt="<%= featured.name %>">
+              <% } else { %>
+                <div class="image-placeholder">No image</div>
+              <% } %>
+            </a>
+          </div>
+          <div class="col-md-4 feature-info">
+            <p class="small-title">FEATURED GAME</p>
+            <h2><%= featured.name %></h2>
+            <p><%= featured.description %></p>
+            <p class="price">$<%= featured.price.toFixed(2) %></p>
+            <a class="btn shop-btn" href="/products/<%= featured.id %>">View game</a>
+          </div>
+        </div>
+      </section>
+    <% } %>
+    <section id="games">
+      <h2 class="section-title">Popular games</h2>
+      <form class="filter-form panel" action="/" method="get">
+        <div class="filter-field">
+          <label for="q">Search games</label>
+          <input id="q" name="q" type="search" value="<%= q %>" placeholder="Search by name">
+        </div>
+        <div class="filter-field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All categories</option>
+            <% if (category && !categories.includes(category)) { %>
+              <option value="<%= category %>" selected><%= category %></option>
+            <% } %>
+            <% categories.forEach(item => { %>
+              <option value="<%= item %>" <%= category === item ? 'selected' : '' %>><%= item %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="sort">Sort</label>
+          <select id="sort" name="sort">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+          </select>
+        </div>
+        <button class="btn shop-btn" type="submit">Apply</button>
+        <a class="filter-reset" href="/#games">Clear</a>
+      </form>
+      <p class="result-count">Showing <%= products.length %> of <%= total %> products</p>
+      <% if (totalProducts === 0) { %>
+        <p>No products available</p>
+      <% } %>
+      <% if (total === 0) { %>
+        <p>No products match your search</p>
+      <% } %>
+      <div class="row g-4">
+        <% products.forEach(product => { %>
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="game">
+              <a href="/products/<%= product.id %>">
+                <% if (product.image) { %>
+                  <img src="<%= product.image %>" alt="<%= product.name %>">
+                <% } else { %>
+                  <div class="image-placeholder">No image</div>
+                <% } %>
+              </a>
+              <div class="game-info">
+                <h3><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+                <p class="genre"><%= product.category %> | PC</p>
+                <p class="price">$<%= product.price.toFixed(2) %></p>
+                <% if (product.stock === 0) { %>
+                  <p class="stock-label stock-out">Out of stock</p>
+                <% } else if (product.stock < lowStock) { %>
+                  <p class="stock-label stock-low">Low stock</p>
+                <% } else { %>
+                  <p class="stock-label stock-in">In stock</p>
+                <% } %>
+                <a class="btn shop-btn" href="/products/<%= product.id %>">View game</a>
+              </div>
+            </article>
+          </div>
+        <% }); %>
+      </div>
+      <nav class="pages" aria-label="Product pages">
+        <% if (page > 1) { %>
+          <a href="<%= pageLink(page - 1) %>">Previous</a>
+        <% } else { %><span class="page-disabled">Previous</span><% } %>
+        <% for (let n = 1; n <= totalPages; n++) { %>
+          <a href="<%= pageLink(n) %>" class="<%= n === page ? 'page-current' : '' %>" <%= n === page ? 'aria-current=page' : '' %>><%= n %></a>
+        <% } %>
+        <% if (page < totalPages) { %>
+          <a href="<%= pageLink(page + 1) %>">Next</a>
+        <% } else { %><span class="page-disabled">Next</span><% } %>
+      </nav>
+    </section>
+    <section class="about" id="about">
+      <h2>About Game Store</h2>
+      <p>A store for PC games, from older classics to newer adventures. Browse our collection and find something to play.</p>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>

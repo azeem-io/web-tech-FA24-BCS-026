@@ -1,0 +1,21 @@
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    container_name: coursework-assignment4-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: coursework
+      POSTGRES_DB: coursework
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - coursework-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coursework -d coursework"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  coursework-data:
+    name: coursework-assignment4-data

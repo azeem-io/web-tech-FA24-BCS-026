@@ -4,7 +4,7 @@
   "private": true,
   "description": "Lab 4: a single Express products API and a fetching HTML page",
   "scripts": {
-    "start": "node init && node server.js"
+    "start": "node server.js"
   },
   "engines": {
     "node": ">=18"
